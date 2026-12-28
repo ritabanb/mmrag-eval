@@ -17,8 +17,10 @@ import json
 from pathlib import Path
 
 import torch
-from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
+
+from fetch_data import ensure_data
+from mmrag_eval.metrics.grounding_fidelity import open_rgb
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = REPO_ROOT / "data" / "combined" / "dataset.json"
@@ -33,7 +35,7 @@ BATCH_SIZE = 16
 def embed_images(model, processor, image_paths: list[Path]) -> torch.Tensor:
     all_feats = []
     for i in range(0, len(image_paths), BATCH_SIZE):
-        batch = [Image.open(p).convert("RGB") for p in image_paths[i : i + BATCH_SIZE]]
+        batch = [open_rgb(p) for p in image_paths[i : i + BATCH_SIZE]]
         inputs = processor(images=batch, return_tensors="pt", padding=True)
         with torch.no_grad():
             # transformers 5.x returns BaseModelOutputWithPooling from vision_model;
@@ -50,6 +52,7 @@ def embed_images(model, processor, image_paths: list[Path]) -> torch.Tensor:
 def main() -> None:
     RESULTS_DIR.mkdir(exist_ok=True)
 
+    ensure_data()
     with open(DATA_JSON) as f:
         records = json.load(f)
     print(f"Records loaded: {len(records)}")

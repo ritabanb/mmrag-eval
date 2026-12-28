@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mmrag-eval"
-version = "0.1.0"
+version = "0.2.0"
 description = "Benchmark for evaluating grounding quality in multimodal RAG systems"
 readme = "README.md"
 license = { text = "MIT" }
@@ -33,6 +33,7 @@ baseline = ["rank-bm25>=0.2"]
 
 [project.urls]
 Homepage = "https://github.com/ritabanb/mmrag-eval"
+Website = "https://ritabanb.github.io/projects/mmrag-eval/"
 Repository = "https://github.com/ritabanb/mmrag-eval"
 Issues = "https://github.com/ritabanb/mmrag-eval/issues"
 
@@ -40,7 +41,9 @@ Issues = "https://github.com/ritabanb/mmrag-eval/issues"
 packages = ["mmrag_eval"]
 
 [tool.hatch.build.targets.sdist]
-exclude = ["data/", ".venv/", "*.pyc", "__pycache__"]
+# An explicit list, so untracked files in the working folder never end up on PyPI.
+# pyproject.toml, README.md and LICENSE are always included.
+include = ["/mmrag_eval", "/CHANGELOG.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -124,7 +124,8 @@ mmrag-eval project and are released under the same MIT license as the rest of th
 | Version | Samples | Status | Notes |
 |---|---|---|---|
 | **v0.1** | 50 | ✅ Released | Wikimedia Commons images, CC BY-SA 4.0, all 50 records manually reviewed by author |
-| v0.2 | 200 | Planned | Human-verified grounding labels; multi-image queries |
+| v0.2 | 198 | ✅ Released | On [HuggingFace](https://huggingface.co/datasets/ritaban-b/mmrag-eval); includes these 50 records; full set checked by two models |
+| v0.3 | TBD | Planned | Human-verified grounding labels; multi-image queries |
 | v1.0 | 1000 | Planned | HuggingFace Hub release; public leaderboard |
 
 ---

@@ -11,6 +11,8 @@ import random
 import re
 from pathlib import Path
 
+from fetch_data import ensure_data
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON  = REPO_ROOT / "data" / "combined" / "dataset.json"
 CLIP_JSON  = REPO_ROOT / "results" / "clip_retrieved.json"
@@ -161,6 +163,7 @@ def step4_bug_checks(records: list[dict], clip_map: dict, bm25_map: dict) -> Non
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main() -> None:
+    ensure_data()
     with open(DATA_JSON)  as f: records  = json.load(f)
     with open(CLIP_JSON)  as f: clip_map = json.load(f)
     with open(BM25_JSON)  as f: bm25_map = json.load(f)
