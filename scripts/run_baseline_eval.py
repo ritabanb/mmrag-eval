@@ -16,6 +16,8 @@ from pathlib import Path
 
 from mmrag_eval.metrics import retrieval_quality
 
+from fetch_data import ensure_data
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = REPO_ROOT / "data" / "combined" / "dataset.json"
 RESULTS_DIR = REPO_ROOT / "results"
@@ -106,6 +108,7 @@ def print_sanity(records: list[dict], retrievers_data: dict[str, dict]) -> None:
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
+    ensure_data()
     with open(DATA_JSON) as f:
         records = json.load(f)
 

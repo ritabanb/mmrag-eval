@@ -17,7 +17,8 @@ def _load_clip(model_name: str):
     return _clip_cache[model_name]
 
 
-def _open_rgb(image_path: str):
+def open_rgb(image_path: str):
+    """Open an image so that CLIP sees the same pixels on every transformers version."""
     from PIL import Image
 
     image = Image.open(image_path).convert("RGB")
@@ -92,7 +93,7 @@ def clip_similarity(
     import torch
 
     model, processor = _load_clip(model_name)
-    pixel_values = processor(images=_open_rgb(image_path), return_tensors="pt")["pixel_values"]
+    pixel_values = processor(images=open_rgb(image_path), return_tensors="pt")["pixel_values"]
     chunks = _split_into_chunks(
         processor.tokenizer, text, model.config.text_config.max_position_embeddings
     )

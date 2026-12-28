@@ -20,6 +20,8 @@ from pathlib import Path
 
 from rank_bm25 import BM25Okapi
 
+from fetch_data import ensure_data
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = REPO_ROOT / "data" / "combined" / "dataset.json"
 RESULTS_DIR = REPO_ROOT / "results"
@@ -35,6 +37,7 @@ def tokenize(text: str) -> list[str]:
 def main() -> None:
     RESULTS_DIR.mkdir(exist_ok=True)
 
+    ensure_data()
     with open(DATA_JSON) as f:
         records = json.load(f)
     print(f"Records loaded: {len(records)}")
