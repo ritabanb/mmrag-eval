@@ -17,7 +17,7 @@ from typing import Optional
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data" / "combined"
 SOURCE = "ritaban-b/mmrag-eval"
-# The version the published results were computed on, so later dataset releases don't change them.
+# Pinned, so later dataset releases don't change the baseline results.
 REVISION = "v0.2.1"
 
 

@@ -150,3 +150,11 @@ class TestGroundingFidelityWithCustomFn:
             result = grounding_fidelity.score(img, "text")
         assert result["method"] == "clip"
         assert result["grounding_fidelity"] == pytest.approx(0.6)
+
+
+def test_version_matches_the_package_metadata():
+    from importlib.metadata import version
+
+    import mmrag_eval
+
+    assert mmrag_eval.__version__ == version("mmrag-eval")
