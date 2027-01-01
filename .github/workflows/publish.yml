@@ -1,0 +1,65 @@
+# Uploads an existing version tag to PyPI. Start it by hand:
+#   gh workflow run publish.yml -f tag=v0.2.0
+# PyPI trusts this file name and the "pypi" environment (Trusted Publishing), so no token is
+# stored anywhere. Renaming either one breaks publishing until PyPI's settings are updated.
+name: Publish to PyPI
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Version tag to publish, for example v0.2.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Check that the tag matches the package version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "Tag $TAG does not match version $version in pyproject.toml" >&2
+            exit 1
+          fi
+
+      - name: Build
+        run: |
+          pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/mmrag-eval
+    permissions:
+      id-token: write # lets PyPI verify that the upload comes from this workflow
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
